@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16.16-bookworm
+    container_name: app-suite-postgres
+    restart: unless-stopped
+    shm_size: 256mb
+    ports:
+      - "100.103.240.83:5432:5432"
+    volumes:
+      - /mnt/pgsql/data:/var/lib/postgresql/data
+
+  pgsql-mcp:
+    build:
+      context: ./postgres-mcp
+      dockerfile: Dockerfile
+    image: pgsql-mcp:local
+    container_name: pgsql-mcp
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URI: ${MCP_DATABASE_URI}
+    ports:
+      - "127.0.0.1:8776:8000"
+    entrypoint: ["postgres-mcp"]
+    command:
+      - --access-mode=unrestricted
+      - --transport=streamable-http
+      - --streamable-http-host=0.0.0.0
+      - --streamable-http-port=8000

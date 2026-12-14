@@ -1,0 +1,12 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# The MCP server is maintained as its own Git repository.
+/postgres-mcp/
+
+# Local and generated files
+*.log
+.DS_Store
+Thumbs.db
